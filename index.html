@@ -3,24 +3,272 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>개인정보처리방침 — 특급전사 훈련캠프</title>
+<title>특급전사 훈련캠프 — 특급전사 기준(팔굽 72·윗몸 86·3km 12:30) 훈련 앱</title>
+<meta name="description" content="지금 기록을 넣으면 특급전사까지 며칠 걸릴지 계산하고, 매일 할 훈련을 짜주는 무료 앱. 육군 체력검정 특급 기준표(팔굽혀펴기 72개, 윗몸일으키기 86개, 3km 12분 30초)와 종목별 훈련법.">
+<meta name="keywords" content="특급전사, 특급전사 기준, 체력검정, 육군 체력검정 기준, 팔굽혀펴기 72개, 윗몸일으키기 86개, 3km 12분 30초, 특급전사 훈련, 군대 체력">
+<link rel="canonical" href="https://greatonefoot.github.io/specialsoliders-privacy/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="특급전사 훈련캠프">
+<meta property="og:title" content="특급전사 훈련캠프 — 특급까지 며칠 남았는지 알려주는 앱">
+<meta property="og:description" content="팔굽 72 · 윗몸 86 · 3km 12:30. 지금 기록으로 특급까지 남은 일수를 계산하고 매일 훈련을 짜줘요.">
+<meta property="og:url" content="https://greatonefoot.github.io/specialsoliders-privacy/">
+<meta property="og:image" content="https://greatonefoot.github.io/specialsoliders-privacy/img/icon-512.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "특급전사 훈련캠프",
+  "operatingSystem": "Android",
+  "applicationCategory": "HealthApplication",
+  "inLanguage": "ko",
+  "description": "육군 특급전사 체력검정(팔굽혀펴기·윗몸일으키기·3km 달리기) 대비 맞춤 훈련 앱",
+  "url": "https://greatonefoot.github.io/specialsoliders-privacy/",
+  "downloadUrl": "https://play.google.com/store/apps/details?id=com.teukgeupjeonsa.app",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "특급전사 기준이 뭔가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "육군 체력검정 3종목을 모두 특급으로 받는 것이에요. 만 25세 이하 기준으로 팔굽혀펴기 2분 72개 이상, 윗몸일으키기 2분 86개 이상, 3km 달리기 12분 30초 이내예요." } },
+    { "@type": "Question", "name": "앱은 무료인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네, 무료예요. 광고도 없어요." } },
+    { "@type": "Question", "name": "내 기록이 어딘가로 전송되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아니요. 이 앱은 서버가 없어서 모든 기록이 휴대폰 안에만 저장돼요." } }
+  ]
+}
+</script>
+
 <style>
-  body{ font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif; max-width: 680px; margin: 0 auto; padding: 40px 20px 80px; line-height: 1.7; color: #20241C; background: #FFFFFF; }
-  h1{ font-size: 22px; margin-bottom: 4px; }
-  .updated{ color: #82857A; font-size: 13px; margin-bottom: 32px; }
-  h2{ font-size: 16px; margin-top: 32px; color: #3F4934; border-bottom: 1px solid #E7E4DA; padding-bottom: 8px; }
-  table{ border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
-  th, td{ border: 1px solid #E7E4DA; padding: 8px 12px; text-align: left; }
-  th{ background: #FCFBF9; }
-  ul{ padding-left: 20px; }
-  li{ margin-bottom: 6px; }
+  :root{
+    --paper:#FFFFFF; --panel:#F5F6F7; --ink:#15181D; --ink-dim:#6B7280; --line:#E5E7EB;
+    --olive:#3F4934; --sage:#8DA172; --sage-soft:#EEF2E8; --dark:#15181D;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{ margin:0; font-family:'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif; color:var(--ink); background:var(--paper); line-height:1.65; -webkit-font-smoothing:antialiased; word-break:keep-all; }
+  a{ color:inherit; }
+  .num{ font-family:'Inter', 'Noto Sans KR', sans-serif; font-variant-numeric:tabular-nums; letter-spacing:-0.02em; }
+  .wrap{ max-width:1040px; margin:0 auto; padding:0 24px; }
+
+  /* nav */
+  nav{ position:sticky; top:0; z-index:10; background:rgba(255,255,255,0.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:60px; }
+  .brand{ display:flex; align-items:center; gap:10px; font-weight:900; font-size:17px; text-decoration:none; }
+  .brand img{ width:30px; height:30px; border-radius:8px; }
+  nav ul{ display:flex; gap:22px; list-style:none; margin:0; padding:0; font-size:14px; font-weight:500; color:var(--ink-dim); }
+  nav ul a{ text-decoration:none; }
+  nav ul a:hover{ color:var(--ink); }
+  @media (max-width:640px){ nav ul{ display:none; } }
+
+  /* hero */
+  .hero{ padding:72px 0 56px; }
+  .hero .wrap{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:48px; align-items:center; }
+  .eyebrow{ display:inline-block; font-size:13px; font-weight:700; color:var(--olive); background:var(--sage-soft); padding:6px 12px; border-radius:999px; }
+  h1{ font-size:44px; line-height:1.25; font-weight:900; letter-spacing:-0.03em; margin:18px 0 16px; }
+  .lead{ font-size:18px; color:var(--ink-dim); margin:0 0 28px; }
+  .targets{ display:flex; gap:10px; flex-wrap:wrap; margin:0 0 32px; padding:0; list-style:none; }
+  .targets li{ background:var(--dark); color:#fff; border-radius:12px; padding:10px 14px; font-size:13px; color:#B4BAC4; }
+  .targets b{ display:block; color:#fff; font-size:22px; }
+  .cta{ display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  .btn{ display:inline-flex; align-items:center; gap:10px; background:var(--dark); color:#fff; text-decoration:none; font-weight:700; font-size:16px; padding:15px 22px; border-radius:14px; }
+  .btn:hover{ background:#000; }
+  .btn svg{ width:20px; height:20px; }
+  .btn.ghost{ background:transparent; color:var(--ink); border:1px solid var(--line); }
+  .note{ font-size:13px; color:var(--ink-dim); margin-top:14px; }
+  .phones{ position:relative; height:520px; }
+  .phone{ position:absolute; width:240px; border-radius:30px; border:8px solid var(--dark); box-shadow:0 24px 60px rgba(21,24,29,0.18); background:#fff; overflow:hidden; }
+  .phone img{ display:block; width:100%; height:auto; }
+  .phone.a{ left:0; top:0; z-index:2; }
+  .phone.b{ right:0; top:56px; transform:rotate(3deg); }
+  @media (max-width:860px){
+    .hero{ padding:44px 0 32px; }
+    .hero .wrap{ grid-template-columns:1fr; }
+    h1{ font-size:28px; }
+    .lead{ font-size:16px; }
+    .phones{ height:440px; max-width:420px; margin:0 auto; width:100%; }
+    .phone{ width:200px; }
+  }
+
+  section{ padding:72px 0; }
+  section.alt{ background:var(--panel); }
+  h2{ font-size:30px; font-weight:900; letter-spacing:-0.02em; margin:0 0 10px; }
+  .sub{ color:var(--ink-dim); margin:0 0 36px; font-size:16px; }
+
+  /* standards table */
+  .table-card{ background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+  table.grades{ width:100%; border-collapse:collapse; font-size:16px; }
+  .grades th, .grades td{ padding:16px 18px; text-align:center; border-bottom:1px solid var(--line); }
+  .grades th{ font-size:13px; font-weight:700; color:var(--ink-dim); background:#FAFAFA; }
+  .grades td:first-child, .grades th:first-child{ text-align:left; font-weight:700; }
+  .grades tr:last-child td{ border-bottom:none; }
+  .grades .top{ background:var(--sage-soft); color:var(--olive); font-weight:800; }
+  .grades th.top{ color:var(--olive); }
+  .grades small{ display:block; font-weight:500; font-size:12px; color:var(--ink-dim); }
+  .fineprint{ font-size:13px; color:var(--ink-dim); margin-top:14px; }
+  @media (max-width:560px){ .grades th, .grades td{ padding:12px 8px; font-size:14px; } }
+
+  /* features */
+  .features{ display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
+  .feature{ background:#fff; border:1px solid var(--line); border-radius:18px; padding:24px; }
+  section.alt .feature{ border-color:transparent; }
+  .feature .k{ font-size:12px; font-weight:800; color:var(--sage); letter-spacing:0.08em; }
+  .feature h3{ font-size:18px; margin:8px 0 6px; }
+  .feature p{ margin:0; color:var(--ink-dim); font-size:15px; }
+  @media (max-width:860px){ .features{ grid-template-columns:1fr; } }
+
+  /* faq */
+  .faq details{ border-bottom:1px solid var(--line); padding:18px 0; }
+  .faq summary{ font-weight:700; font-size:17px; cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:16px; }
+  .faq summary::-webkit-details-marker{ display:none; }
+  .faq summary::after{ content:'+'; color:var(--ink-dim); font-weight:500; }
+  .faq details[open] summary::after{ content:'−'; }
+  .faq p{ color:var(--ink-dim); margin:10px 0 0; }
+
+  /* download band */
+  .band{ background:var(--dark); color:#fff; border-radius:24px; padding:48px 40px; display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap; }
+  .band h2{ color:#fff; }
+  .band p{ color:#B4BAC4; margin:0; }
+  .band .btn{ background:#fff; color:var(--dark); }
+  .band .btn:hover{ background:#ECEEF1; }
+
+  /* privacy */
+  #privacy h2{ font-size:24px; }
+  .policy{ max-width:720px; font-size:15px; }
+  .policy h3{ font-size:16px; margin-top:28px; color:var(--olive); border-bottom:1px solid var(--line); padding-bottom:8px; }
+  .policy table{ border-collapse:collapse; width:100%; margin:12px 0; font-size:14px; }
+  .policy th, .policy td{ border:1px solid var(--line); padding:8px 12px; text-align:left; }
+  .policy th{ background:#FAFAFA; }
+  .policy ul{ padding-left:20px; }
+  .policy li{ margin-bottom:6px; }
+  .updated{ color:var(--ink-dim); font-size:13px; margin:0 0 8px; }
+
+  footer{ border-top:1px solid var(--line); padding:32px 0 48px; font-size:14px; color:var(--ink-dim); }
+  footer .wrap{ display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  footer a{ text-decoration:none; margin-right:16px; }
+  footer a:hover{ color:var(--ink); }
 </style>
 </head>
 <body>
-<h1>개인정보처리방침</h1>
-<div class="updated">특급전사 훈련캠프 · 최종 수정일: 2026년 10월</div>
 
-<h2>1. 수집하는 정보와 저장 위치</h2>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/icon-180.png" alt="">특급전사 훈련캠프</a>
+    <ul>
+      <li><a href="#standards">특급 기준표</a></li>
+      <li><a href="#features">앱 기능</a></li>
+      <li><a href="#faq">자주 묻는 질문</a></li>
+      <li><a href="#privacy">개인정보처리방침</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">육군 체력검정 특급 대비 · 무료</span>
+      <h1>특급전사까지<br>며칠 남았는지 알려주는 앱</h1>
+      <p class="lead">지금 기록만 넣으면 특급까지 걸리는 날짜를 계산하고, 그날까지 매일 할 훈련을 짜줘요.</p>
+      <ul class="targets">
+        <li>팔굽혀펴기<b class="num">72개</b></li>
+        <li>윗몸일으키기<b class="num">86개</b></li>
+        <li>3km 달리기<b class="num">12:30</b></li>
+      </ul>
+      <div class="cta">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.teukgeupjeonsa.app" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l.1.1 9.9-9.9v-.2L3.7 1.7l-.1.1zm13.3 13.9-3.3-3.3v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2h-.1zm.1-.1L13.6 12 3.6 22c.4.4 1 .4 1.7.1l11.7-6.5M17 8.4 5.3 1.8c-.7-.4-1.3-.3-1.7.1l10 10 3.4-3.5z"/></svg>
+          Google Play에서 받기
+        </a>
+        <a class="btn ghost" href="#standards">특급 기준 보기</a>
+      </div>
+      <p class="note">광고 없음 · 회원가입 없음 · 기록은 내 휴대폰에만 저장</p>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <div class="phone a"><img src="img/home.png" alt="" width="390" height="844"></div>
+      <div class="phone b"><img src="img/forecast.png" alt="" width="390" height="844"></div>
+    </div>
+  </div>
+</header>
+
+<section class="alt" id="standards">
+  <div class="wrap">
+    <h2>특급전사 기준표</h2>
+    <p class="sub">세 종목 모두 특급을 받아야 특급전사예요. 팔굽혀펴기와 윗몸일으키기는 각각 2분 안에 한 개수예요.</p>
+    <div class="table-card">
+      <table class="grades">
+        <thead>
+          <tr><th>종목</th><th class="top">특급</th><th>1급</th><th>2급</th><th>3급</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>팔굽혀펴기<small>2분</small></td><td class="top num">72개</td><td class="num">64개</td><td class="num">56개</td><td class="num">48개</td></tr>
+          <tr><td>윗몸일으키기<small>2분</small></td><td class="top num">86개</td><td class="num">78개</td><td class="num">70개</td><td class="num">62개</td></tr>
+          <tr><td>3km 달리기</td><td class="top num">12:30</td><td class="num">13:32</td><td class="num">14:34</td><td class="num">15:35</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fineprint">육군 체력검정 만 25세 이하 기준이에요. 개수는 이상, 달리기는 이내일 때 해당 등급이에요. 연령대가 올라가면 기준이 낮아지니, 정확한 기준은 소속 부대 공지를 확인해 주세요.</p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>앱이 해주는 일</h2>
+    <p class="sub">무엇을 얼마나 해야 하는지 고민하지 않게, 오늘 할 훈련 하나만 보여줘요.</p>
+    <div class="features">
+      <div class="feature"><div class="k">01</div><h3>특급까지 남은 일수</h3><p>지금 기록과 주당 훈련 횟수로 특급 예상 날짜를 계산해요. 가장 오래 걸리는 종목도 알려줘요.</p></div>
+      <div class="feature"><div class="k">02</div><h3>매일 바뀌는 훈련 경로</h3><p>근지구력(PT)과 러닝(RUN)을 번갈아 주 5일 일정으로 짜고, 기록이 늘면 강도도 따라 올라가요.</p></div>
+      <div class="feature"><div class="k">03</div><h3>GPS 러닝 측정</h3><p>달리면서 실제 거리와 페이스를 재고, 특급 페이스나 내 지난 기록과 나란히 달릴 수 있어요.</p></div>
+      <div class="feature"><div class="k">04</div><h3>2분 페이스 감각</h3><p>72개는 1.7초에 1개를 2분 내내 유지해야 하는 속도예요. 세트마다 그 리듬을 몸에 익혀요.</p></div>
+      <div class="feature"><div class="k">05</div><h3>기록과 등급</h3><p>측정할 때마다 종목별 등급과 다음 등급까지 남은 양을 보여주고, 기록 카드로 저장해 공유할 수 있어요.</p></div>
+      <div class="feature"><div class="k">06</div><h3>기록은 내 폰에만</h3><p>서버가 없어요. 가입도 필요 없고, 기록은 휴대폰 밖으로 나가지 않아요.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap faq">
+    <h2>자주 묻는 질문</h2>
+    <p class="sub">처음 오신 분들이 가장 많이 궁금해하는 것들이에요.</p>
+    <details open><summary>특급전사 기준이 뭔가요?</summary><p>육군 체력검정 3종목을 모두 특급으로 받는 거예요. 만 25세 이하 기준으로 팔굽혀펴기 2분 72개, 윗몸일으키기 2분 86개, 3km 달리기 12분 30초예요.</p></details>
+    <details><summary>운동을 거의 안 해봤는데 써도 되나요?</summary><p>네. 처음 기록이 낮을수록 남은 일수가 길게 나올 뿐, 훈련은 지금 수준에서 시작해요. 2주마다 다시 측정하면 실제 기록으로 날짜를 다시 계산해요.</p></details>
+    <details><summary>아이폰에서도 쓸 수 있나요?</summary><p>지금은 안드로이드(Google Play)로 먼저 나와 있어요. 아이폰 버전은 준비 중이에요.</p></details>
+    <details><summary>앱은 무료인가요?</summary><p>네, 무료이고 광고도 없어요.</p></details>
+    <details><summary>내 기록이 어딘가로 전송되나요?</summary><p>아니요. 이 앱은 서버가 없어서 모든 기록이 휴대폰 안에만 저장돼요. 자세한 내용은 아래 개인정보처리방침에 있어요.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <h2>오늘부터 특급까지 세어볼까요?</h2>
+        <p>기록 세 개만 넣으면 바로 계산돼요.</p>
+      </div>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.teukgeupjeonsa.app" rel="noopener">Google Play에서 받기</a>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="privacy">
+  <div class="wrap policy">
+    <h2>개인정보처리방침</h2>
+<p class="updated">특급전사 훈련캠프 · 최종 수정일: 2026년 10월</p>
+
+<h3>1. 수집하는 정보와 저장 위치</h3>
 <p>이 앱은 <strong>별도의 서버를 운영하지 않습니다.</strong> 아래 정보는 전부 <strong>사용자의 기기 안에만</strong> 저장되며, 개발자를 포함해 그 누구에게도 전송되지 않습니다.</p>
 <ul>
   <li>측정 기록 (팔굽혀펴기·윗몸일으키기 개수, 3km 달리기 시간)</li>
@@ -29,7 +277,7 @@
   <li>알림 시각, 목표 날짜 등 앱 설정값</li>
 </ul>
 
-<h2>2. 위치 정보(GPS) 사용 안내</h2>
+<h3>2. 위치 정보(GPS) 사용 안내</h3>
 <p>러닝 훈련 중 실제 이동 거리와 페이스를 계산하기 위해 위치 정보 접근 권한을 요청합니다.</p>
 <ul>
   <li>위치 정보는 <strong>실시간으로 기기 내에서만 계산</strong>되며, 외부 서버로 전송되지 않습니다.</li>
@@ -39,17 +287,17 @@
   <li>언제든지 기기 설정에서 위치 권한을 취소할 수 있습니다.</li>
 </ul>
 
-<h2>3. 제3자 제공</h2>
+<h3>3. 제3자 제공</h3>
 <p>수집한 정보를 제3자에게 제공하거나 판매하지 않습니다. 서버 자체가 없으므로 물리적으로 전송할 대상이 없습니다.</p>
 
-<h2>4. 데이터 보관 및 삭제</h2>
+<h3>4. 데이터 보관 및 삭제</h3>
 <ul>
   <li>모든 데이터는 사용자의 기기(앱 내부 저장소)에만 보관됩니다. 단, 휴대폰의 안드로이드 백업 기능이 켜져 있으면 운영체제가 사용자 본인의 Google 계정에 앱 데이터를 백업할 수 있으며, 개발자는 이 데이터에 접근할 수 없습니다.</li>
   <li>앱을 삭제하거나 설정에서 "전체 데이터 초기화"를 실행하면 모든 기록이 영구적으로 삭제됩니다.</li>
   <li>설정 탭의 "내보내기" 기능으로 자신의 데이터를 JSON 파일로 직접 백업할 수 있습니다. 파일을 어디로 보낼지(드라이브, 메신저 등)는 사용자가 공유 화면에서 직접 선택합니다.</li>
 </ul>
 
-<h2>5. 권한 목록</h2>
+<h3>5. 권한 목록</h3>
 <table>
   <tr><th>권한</th><th>용도</th></tr>
   <tr><td>위치(GPS) — 앱 사용 중에만</td><td>러닝 중 거리·페이스 측정 (러닝 중에만, 알림창 표시와 함께)</td></tr>
@@ -58,14 +306,26 @@
   <tr><td>사진 저장 (별도 권한 요청 없음)</td><td>사용자가 직접 "갤러리에 저장"을 누를 때만 기록 카드 이미지를 저장</td></tr>
 </table>
 
-<h2>6. 만 14세 미만 아동의 개인정보</h2>
+<h3>6. 만 14세 미만 아동의 개인정보</h3>
 <p>이 앱은 만 14세 미만 아동을 대상으로 하지 않으며, 별도로 연령을 확인하거나 개인정보를 수집하지 않습니다.</p>
 
-<h2>7. 문의</h2>
+<h3>7. 문의</h3>
 <p>이 앱에 대한 문의나 개인정보 관련 요청은 <strong>agora250806@gmail.com</strong>로 연락해 주세요.</p>
 
-<h2>8. 방침 변경</h2>
+<h3>8. 방침 변경</h3>
 <p>이 개인정보처리방침은 앱 기능 추가·변경에 따라 갱신될 수 있으며, 변경 시 이 페이지에 최종 수정일을 갱신합니다.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 특급전사 훈련캠프</div>
+    <div>
+      <a href="#privacy">개인정보처리방침</a>
+      <a href="mailto:agora250806@gmail.com">문의 agora250806@gmail.com</a>
+    </div>
+  </div>
+</footer>
 
 </body>
 </html>
