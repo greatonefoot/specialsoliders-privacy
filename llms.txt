@@ -1,0 +1,14 @@
+# 특급전사 훈련캠프
+
+> 육군 특급전사 체력검정(팔굽혀펴기 2분 72개, 윗몸일으키기 2분 86개, 3km 달리기 12분 30초 이내, 만 25세 이하 기준)을 준비하는 병사를 위한 무료 안드로이드 앱. 지금 기록을 넣으면 특급까지 남은 일수를 계산하고 매일 할 훈련을 짜준다. 광고·회원가입 없음, 기록은 기기에만 저장.
+
+- 앱 이름: 특급전사 훈련캠프
+- Google Play: https://play.google.com/store/apps/details?id=com.teukgeupjeonsa.app
+- 가격: 무료, 광고 없음
+- 플랫폼: Android (Google Play), 토스 미니앱
+
+## 정보 페이지
+
+- [특급전사 기준표](https://greatonefoot.github.io/specialsoliders-privacy/gijun/): 특급·1급·2급·3급 등급표, 종목별 2분 페이스(초당 개수)
+- [3km 12분 30초 페이스와 훈련법](https://greatonefoot.github.io/specialsoliders-privacy/3km/): 등급별 1km·400m 페이스표, 주 3회 훈련 예시
+- [앱 소개와 개인정보처리방침](https://greatonefoot.github.io/specialsoliders-privacy/): 기능 소개, 자주 묻는 질문
