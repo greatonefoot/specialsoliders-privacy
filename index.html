@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>특급전사 훈련캠프 — 특급전사 기준(팔굽 72·윗몸 86·3km 12:30) 훈련 앱</title>
 <meta name="description" content="지금 기록을 넣으면 특급전사까지 며칠 걸릴지 계산하고, 매일 할 훈련을 짜주는 무료 앱. 육군 체력검정 특급 기준표(팔굽혀펴기 72개, 윗몸일으키기 86개, 3km 12분 30초)와 종목별 훈련법.">
 <meta name="keywords" content="특급전사, 특급전사 기준, 체력검정, 육군 체력검정 기준, 팔굽혀펴기 72개, 윗몸일으키기 86개, 3km 12분 30초, 특급전사 훈련, 군대 체력">
@@ -29,7 +29,7 @@
   "@context": "https://schema.org",
   "@type": "MobileApplication",
   "name": "특급전사 훈련캠프",
-  "operatingSystem": "Android",
+  "operatingSystem": "Android, iOS (토스 미니앱)",
   "applicationCategory": "HealthApplication",
   "inLanguage": "ko",
   "description": "육군 특급전사 체력검정(팔굽혀펴기·윗몸일으키기·3km 달리기) 대비 맞춤 훈련 앱",
@@ -45,6 +45,8 @@
   "mainEntity": [
     { "@type": "Question", "name": "특급전사 기준이 뭔가요?",
       "acceptedAnswer": { "@type": "Answer", "text": "육군 체력검정 3종목을 모두 특급으로 받는 것이에요. 만 25세 이하 기준으로 팔굽혀펴기 2분 72개 이상, 윗몸일으키기 2분 86개 이상, 3km 달리기 12분 30초 이내예요." } },
+    { "@type": "Question", "name": "아이폰에서도 쓸 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 아이폰은 토스 앱 안에서 따로 설치 없이 바로 쓸 수 있어요. 안드로이드는 Google Play 앱과 토스 둘 다 돼요." } },
     { "@type": "Question", "name": "앱은 무료인가요?",
       "acceptedAnswer": { "@type": "Answer", "text": "네, 무료예요. 광고도 없어요." } },
     { "@type": "Question", "name": "내 기록이 어딘가로 전송되나요?",
@@ -146,6 +148,37 @@
   .band .btn{ background:#fff; color:var(--dark); }
   .band .btn:hover{ background:#ECEEF1; }
 
+
+  /* 다운로드 버튼: 기기별 순서 */
+  .btn span{ display:flex; flex-direction:column; line-height:1.25; text-align:left; }
+  .btn span small{ font-size:11px; font-weight:500; opacity:0.7; }
+  .btn-toss{ background:#3182F6; }
+  .btn-toss:hover{ background:#1B64DA; }
+  .pf-ios .btn-play{ order:2; background:transparent; color:var(--ink); border:1px solid var(--line); }
+  .pf-ios .btn-toss{ order:1; }
+  .pf-android .btn-toss{ background:transparent; color:var(--ink); border:1px solid var(--line); }
+  .band .btn-play{ background:#fff; color:var(--dark); }
+  .band .btn-toss{ background:#3182F6; color:#fff; }
+  .pf-android .band .btn-toss, .pf-ios .band .btn-play{ background:transparent; color:#fff; border:1px solid rgba(255,255,255,0.35); }
+  .ios-only{ display:none; } .pf-ios .ios-only{ display:block; }
+  .desktop-only{ display:none; } .pf-desktop .desktop-only{ display:block; }
+  @media (max-width:560px){ .cta .btn{ width:100%; justify-content:center; } }
+  .qr{ text-align:center; background:#fff; border-radius:18px; padding:18px 18px 14px; }
+  .qr img{ display:block; margin:0 auto; }
+  .qr p{ color:var(--ink-dim) !important; font-size:13px; margin:8px 0 0 !important; line-height:1.5; }
+  .band .cta{ margin-top:22px; }
+
+  /* 하단 고정 버튼 (휴대폰) */
+  .dock{ display:none; }
+  .pf-ios .dock, .pf-android .dock{ display:block; position:fixed; left:0; right:0; bottom:0; z-index:20; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:rgba(255,255,255,0.96); border-top:1px solid var(--line); transform:translateY(110%); transition:transform .25s ease; }
+  .dock.show{ transform:none; }
+  .dock .btn{ width:100%; justify-content:center; }
+  .dock .btn.is-toss{ background:#3182F6; }
+
+  /* 인앱 브라우저 안내 */
+  .inapp-bar{ display:flex; gap:10px; align-items:center; justify-content:space-between; background:#FFF7E0; color:#5C4300; font-size:13px; padding:10px 16px; line-height:1.45; }
+  .inapp-bar a{ flex:none; background:#15181D; color:#fff; text-decoration:none; font-weight:700; padding:7px 12px; border-radius:8px; }
+
   /* privacy */
   #privacy h2{ font-size:24px; }
   .policy{ max-width:720px; font-size:15px; }
@@ -189,13 +222,17 @@
         <li>3km 달리기<b class="num">12:30</b></li>
       </ul>
       <div class="cta">
-        <a class="btn" href="https://play.google.com/store/apps/details?id=com.teukgeupjeonsa.app" rel="noopener">
+        <a class="btn btn-play" data-dl="play" href="https://play.google.com/store/apps/details?id=com.teukgeupjeonsa.app" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l.1.1 9.9-9.9v-.2L3.7 1.7l-.1.1zm13.3 13.9-3.3-3.3v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2h-.1zm.1-.1L13.6 12 3.6 22c.4.4 1 .4 1.7.1l11.7-6.5M17 8.4 5.3 1.8c-.7-.4-1.3-.3-1.7.1l10 10 3.4-3.5z"/></svg>
-          Google Play에서 받기
+          <span><small>안드로이드</small>Google Play에서 받기</span>
         </a>
-        <a class="btn ghost" href="#standards">특급 기준 보기</a>
+        <a class="btn btn-toss" href="https://tossminiapp.com/s/TjV9iPtx" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+          <span><small>아이폰 · 안드로이드</small>토스에서 바로 열기</span>
+        </a>
       </div>
-      <p class="note">광고 없음 · 회원가입 없음 · 기록은 내 휴대폰에만 저장</p>
+      <p class="note">무료 · 광고 없음 · 회원가입 없음 · 기록은 내 휴대폰에만 저장</p>
+      <p class="note pf-hint ios-only">아이폰은 토스 앱 안에서 바로 쓸 수 있어요. 따로 설치할 필요가 없어요.</p>
     </div>
     <div class="phones" aria-hidden="true">
       <div class="phone a"><img src="img/home.png" alt="" width="390" height="844"></div>
@@ -245,20 +282,33 @@
     <p class="sub">처음 오신 분들이 가장 많이 궁금해하는 것들이에요.</p>
     <details open><summary>특급전사 기준이 뭔가요?</summary><p>육군 체력검정 3종목을 모두 특급으로 받는 거예요. 만 25세 이하 기준으로 팔굽혀펴기 2분 72개, 윗몸일으키기 2분 86개, 3km 달리기 12분 30초예요.</p></details>
     <details><summary>운동을 거의 안 해봤는데 써도 되나요?</summary><p>네. 처음 기록이 낮을수록 남은 일수가 길게 나올 뿐, 훈련은 지금 수준에서 시작해요. 2주마다 다시 측정하면 실제 기록으로 날짜를 다시 계산해요.</p></details>
-    <details><summary>아이폰에서도 쓸 수 있나요?</summary><p>지금은 안드로이드(Google Play)로 먼저 나와 있어요. 아이폰 버전은 준비 중이에요.</p></details>
+    <details><summary>아이폰에서도 쓸 수 있나요?</summary><p>네. 아이폰은 <a href="https://tossminiapp.com/s/TjV9iPtx">토스 앱</a> 안에서 바로 쓸 수 있어요. 따로 설치할 필요 없이 링크를 누르면 토스에서 열려요. 안드로이드는 Google Play 앱과 토스 둘 다 돼요.</p></details>
     <details><summary>앱은 무료인가요?</summary><p>네, 무료이고 광고도 없어요.</p></details>
     <details><summary>내 기록이 어딘가로 전송되나요?</summary><p>아니요. 이 앱은 서버가 없어서 모든 기록이 휴대폰 안에만 저장돼요. 자세한 내용은 아래 개인정보처리방침에 있어요.</p></details>
   </div>
 </section>
 
-<section>
+<section id="download">
   <div class="wrap">
     <div class="band">
-      <div>
+      <div class="band-text">
         <h2>오늘부터 특급까지 세어볼까요?</h2>
-        <p>기록 세 개만 넣으면 바로 계산돼요.</p>
+        <p>기록 세 개만 넣으면 바로 계산돼요. 휴대폰에 맞는 곳에서 시작하세요.</p>
+        <div class="cta">
+        <a class="btn btn-play" data-dl="play" href="https://play.google.com/store/apps/details?id=com.teukgeupjeonsa.app" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8c-.3.3-.5.8-.5 1.4v17.6c0 .6.2 1.1.5 1.4l.1.1 9.9-9.9v-.2L3.7 1.7l-.1.1zm13.3 13.9-3.3-3.3v-.2l3.3-3.3.1.1 3.9 2.2c1.1.6 1.1 1.7 0 2.3l-3.9 2.2h-.1zm.1-.1L13.6 12 3.6 22c.4.4 1 .4 1.7.1l11.7-6.5M17 8.4 5.3 1.8c-.7-.4-1.3-.3-1.7.1l10 10 3.4-3.5z"/></svg>
+          <span><small>안드로이드</small>Google Play에서 받기</span>
+        </a>
+        <a class="btn btn-toss" href="https://tossminiapp.com/s/TjV9iPtx" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+          <span><small>아이폰 · 안드로이드</small>토스에서 바로 열기</span>
+        </a>
+        </div>
       </div>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.teukgeupjeonsa.app" rel="noopener">Google Play에서 받기</a>
+      <div class="qr desktop-only">
+        <img src="img/qr-go.svg" width="148" height="148" alt="휴대폰 카메라로 찍으면 앱 받는 곳으로 이동하는 QR 코드">
+        <p>휴대폰 카메라로 찍으면<br>기기에 맞는 곳으로 바로 가요</p>
+      </div>
     </div>
   </div>
 </section>
@@ -329,5 +379,7 @@
   </div>
 </footer>
 
+<div class="dock" aria-hidden="false"><a class="btn" data-dl="auto" href="#download">앱 무료로 받기</a></div>
+<script src="dl.js"></script>
 </body>
 </html>

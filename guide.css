@@ -23,3 +23,5 @@ td:first-child, th:first-child{ text-align:left; }
 footer{ border-top:1px solid var(--line); padding:24px 0 40px; font-size:14px; color:var(--dim); }
 footer a{ color:var(--dim); margin-right:14px; }
 @media (max-width:560px){ h1{ font-size:24px; } th,td{ padding:10px 6px; font-size:14px; } }
+.cta a.btn.toss{ background:#3182F6; margin-left:6px; }
+@media (max-width:560px){ .cta a.btn{ display:block; text-align:center; margin-left:0 !important; } }
