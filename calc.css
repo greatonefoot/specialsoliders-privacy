@@ -1,0 +1,36 @@
+/* 특급까지 며칠? 계산기 (calc.js). 색은 페이지가 --c-* 로 정한다. */
+.calc{ --c-bg:#fff; --c-ink:#15181D; --c-dim:#6B7280; --c-line:#E5E7EB; --c-field:#F5F6F7; --c-accent:#3F4934; --c-bar:#C9CDD4;
+  background:var(--c-bg); color:var(--c-ink); border-radius:22px; padding:20px; text-align:left; }
+.calc-head{ font-weight:800; font-size:15px; margin-bottom:12px; }
+.calc-fields{ display:grid; gap:8px; }
+.calc-f{ display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--c-field); border-radius:12px; padding:8px 12px; }
+.calc-f > span{ font-size:14px; font-weight:700; }
+.calc-f > span i{ font-style:normal; font-weight:500; font-size:12px; color:var(--c-dim); margin-left:2px; }
+.calc-in{ display:flex; align-items:center; gap:4px; }
+.calc-in input{ width:58px; font:inherit; font-family:'Inter','Noto Sans KR',sans-serif; font-size:20px; font-weight:800; text-align:right; color:var(--c-ink); background:transparent; border:none; border-bottom:2px solid var(--c-line); padding:2px 2px; border-radius:0; -moz-appearance:textfield; }
+.calc-in input::-webkit-outer-spin-button, .calc-in input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+.calc-in input:focus{ outline:none; border-bottom-color:var(--c-accent); }
+.calc-in input::placeholder{ color:var(--c-bar); }
+.calc-in #c-min, .calc-in #c-sec{ width:40px; }
+.calc-in #c-sec{ text-align:left; }
+.calc-in b{ font-size:20px; font-weight:800; }
+.calc-in em{ font-style:normal; font-size:12px; color:var(--c-dim); margin-left:4px; white-space:nowrap; }
+.calc-dpw{ display:flex; align-items:center; gap:6px; margin:12px 0 4px; font-size:13px; color:var(--c-dim); flex-wrap:wrap; }
+.calc-dpw button{ font:inherit; font-size:13px; font-weight:700; padding:6px 11px; border-radius:999px; border:1px solid var(--c-line); background:transparent; color:var(--c-ink); cursor:pointer; }
+.calc-dpw button.on{ background:var(--c-ink); color:var(--c-bg); border-color:var(--c-ink); }
+.calc-out{ margin-top:14px; border-top:1px solid var(--c-line); padding-top:14px; }
+.calc-wait{ margin:0; font-size:13px; color:var(--c-dim); text-align:center; }
+.calc-pre{ margin:0; font-size:13px; color:var(--c-dim); text-align:center; }
+.calc-big{ text-align:center; font-weight:900; font-size:22px; line-height:1.1; }
+.calc-big .calc-n{ font-family:'Inter','Noto Sans KR',sans-serif; font-size:56px; letter-spacing:-0.04em; margin-right:2px; }
+.calc-big.done{ font-size:20px; padding:8px 0; }
+.calc-meta{ text-align:center; font-size:13px; color:var(--c-dim); margin:6px 0 12px; }
+.calc-meta b{ color:var(--c-ink); }
+.calc-row{ margin-top:8px; }
+.calc-row-h{ display:flex; justify-content:space-between; font-size:13px; font-weight:700; }
+.calc-row-h i{ font-style:normal; font-size:10.5px; font-weight:700; background:var(--c-accent); color:#fff; padding:1px 6px; border-radius:4px; margin-left:4px; }
+.calc-bar{ height:5px; background:var(--c-line); border-radius:3px; margin:5px 0 2px; overflow:hidden; }
+.calc-bar div{ height:100%; background:var(--c-bar); border-radius:3px; }
+.calc-row.worst .calc-bar div{ background:var(--c-accent); }
+.calc-row small{ font-size:11.5px; color:var(--c-dim); }
+.calc-note{ font-size:12px; color:var(--c-dim); margin:12px 0 0; line-height:1.55; }
