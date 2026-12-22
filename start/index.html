@@ -12,6 +12,7 @@
 <meta property="og:title" content="특급까지 며칠 남았을까?">
 <meta property="og:description" content="팔굽 72 · 윗몸 86 · 3km 12:30. 지금 기록으로 특급까지 남은 일수를 계산해요.">
 <meta property="og:image" content="https://greatonefoot.github.io/specialsoliders-privacy/img/icon-512.png">
+<link rel="stylesheet" href="../calc.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Inter:wght@700;800&display=swap" rel="stylesheet">
@@ -31,15 +32,10 @@
   main{ min-height:100%; min-height:100dvh; max-width:460px; margin:0 auto; display:flex; flex-direction:column; padding:calc(20px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom)); }
   .top{ display:flex; align-items:center; gap:10px; font-weight:700; font-size:15px; color:#C9CDD4; }
   .top img{ width:32px; height:32px; border-radius:9px; }
-  h1{ font-size:34px; line-height:1.25; font-weight:900; letter-spacing:-0.03em; margin:4vh 0 10px; }
+  h1{ font-size:32px; line-height:1.25; font-weight:900; letter-spacing:-0.03em; margin:3vh 0 8px; }
   h1 em{ font-style:normal; color:var(--sage); }
   .lead{ color:#B4BAC4; font-size:16px; line-height:1.6; margin:0 0 20px; }
-  .targets{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0; padding:0; list-style:none; }
-  .targets li{ background:#22262D; border-radius:12px; padding:10px 12px; font-size:12px; color:#9AA1AC; }
-  .targets b{ display:block; color:#fff; font-size:22px; margin-top:2px; }
-  .shot{ flex:1; min-height:150px; position:relative; margin:22px 0 18px; overflow:hidden; }
-  .shot img{ position:absolute; left:50%; top:0; transform:translateX(-50%); width:72%; max-width:300px; border-radius:22px; border:6px solid #2A2E35; box-shadow:0 20px 50px rgba(0,0,0,0.45); }
-  .shot::after{ content:''; position:absolute; left:0; right:0; bottom:0; height:60px; background:linear-gradient(transparent, var(--ink)); }
+  .calc{ margin:6px 0 18px; }
   .go{ display:flex; align-items:center; justify-content:center; gap:10px; width:100%; padding:18px; border-radius:16px; font-size:18px; font-weight:800; text-decoration:none; color:var(--ink); background:#fff; }
   .go svg{ width:22px; height:22px; }
   .go.toss{ background:var(--toss); color:#fff; }
@@ -53,24 +49,18 @@
   .qr img{ background:#fff; padding:10px; border-radius:14px; }
   .qr p{ color:#9AA1AC; font-size:13px; margin:8px 0 0; }
   .pf-desktop .qr{ display:block; }
-  .pf-desktop .shot{ display:none; }
   .pf-desktop .go{ margin-top:24px; }
-  @media (max-height:700px){ h1{ font-size:28px; margin-top:2vh; } .lead{ margin-bottom:14px; } .targets b{ font-size:19px; } }
+  @media (max-height:700px){ h1{ font-size:28px; margin-top:2vh; } .lead{ margin-bottom:14px; } }
 </style>
 </head>
 <body>
 <main>
   <div class="top"><img src="../img/icon-180.png" alt="">특급전사 훈련캠프</div>
   <h1>특급까지<br><em>며칠</em> 남았을까?</h1>
-  <p class="lead">지금 기록 세 개만 넣으면 특급 예상 날짜와<br>오늘 할 훈련이 바로 나와요.</p>
-  <ul class="targets">
-    <li>팔굽혀펴기<b class="num">72개</b></li>
-    <li>윗몸일으키기<b class="num">86개</b></li>
-    <li>3km<b class="num">12:30</b></li>
-  </ul>
-  <div class="shot"><img src="../img/forecast.png" alt="특급까지 142일 남았다고 계산한 앱 화면" width="390" height="844"></div>
+  <p class="lead">지금 기록 세 개만 넣어보세요.<br>특급 예상 날짜가 바로 나와요.</p>
+  <div class="calc" data-calc></div>
 
-  <a class="go" id="go" href="https://play.google.com/store/apps/details?id=com.teukgeupjeonsa.app">무료로 시작하기</a>
+  <a class="go" id="go" data-calc-cta href="https://play.google.com/store/apps/details?id=com.teukgeupjeonsa.app">무료로 시작하기</a>
   <p class="hint" id="hint"></p>
   <div class="alt" id="alt"></div>
   <div class="qr"><img src="../img/qr-go.svg" width="148" height="148" alt="휴대폰으로 찍으면 앱 받는 곳으로 이동하는 QR 코드"><p>휴대폰 카메라로 찍으면 바로 받을 수 있어요</p></div>
@@ -122,5 +112,6 @@
   }
 })();
 </script>
+<script src="../calc.js"></script>
 </body>
 </html>

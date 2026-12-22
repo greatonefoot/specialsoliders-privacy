@@ -20,6 +20,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
 
+<link rel="stylesheet" href="calc.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
@@ -92,18 +93,14 @@
   .btn svg{ width:20px; height:20px; }
   .btn.ghost{ background:transparent; color:var(--ink); border:1px solid var(--line); }
   .note{ font-size:13px; color:var(--ink-dim); margin-top:14px; }
-  .phones{ position:relative; height:520px; }
-  .phone{ position:absolute; width:240px; border-radius:30px; border:8px solid var(--dark); box-shadow:0 24px 60px rgba(21,24,29,0.18); background:#fff; overflow:hidden; }
-  .phone img{ display:block; width:100%; height:auto; }
-  .phone.a{ left:0; top:0; z-index:2; }
-  .phone.b{ right:0; top:56px; transform:rotate(3deg); }
+  .hero-calc{ max-width:420px; width:100%; justify-self:end; }
+  .hero-calc .calc{ border:1px solid var(--line); box-shadow:0 24px 60px rgba(21,24,29,0.10); }
   @media (max-width:860px){
     .hero{ padding:44px 0 32px; }
     .hero .wrap{ grid-template-columns:1fr; }
     h1{ font-size:28px; }
     .lead{ font-size:16px; }
-    .phones{ height:440px; max-width:420px; margin:0 auto; width:100%; }
-    .phone{ width:200px; }
+    .hero-calc{ justify-self:stretch; max-width:none; }
   }
 
   section{ padding:72px 0; }
@@ -234,9 +231,8 @@
       <p class="note">무료 · 광고 없음 · 회원가입 없음 · 기록은 내 휴대폰에만 저장</p>
       <p class="note pf-hint ios-only">아이폰은 토스 앱 안에서 바로 쓸 수 있어요. 따로 설치할 필요가 없어요.</p>
     </div>
-    <div class="phones" aria-hidden="true">
-      <div class="phone a"><img src="img/home.png" alt="" width="390" height="844"></div>
-      <div class="phone b"><img src="img/forecast.png" alt="" width="390" height="844"></div>
+    <div class="hero-calc">
+      <div class="calc" data-calc></div>
     </div>
   </div>
 </header>
@@ -381,5 +377,6 @@
 
 <div class="dock" aria-hidden="false"><a class="btn" data-dl="auto" href="#download">앱 무료로 받기</a></div>
 <script src="dl.js"></script>
+<script src="calc.js"></script>
 </body>
 </html>
