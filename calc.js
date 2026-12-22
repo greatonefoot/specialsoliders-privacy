@@ -62,7 +62,7 @@
       });
     });
     ['c-push','c-sit','c-min','c-sec'].forEach(function(id){ $(id).addEventListener('input', run); });
-    $('c-min').addEventListener('input', function(){ if(this.value.length>=2) $('c-sec').focus(); });
+    $('c-min').addEventListener('input', function(){ if(this.value.length>=2 && +this.value>=8) $('c-sec').focus(); });
 
     function run(){
       var p = parseInt($('c-push').value,10), s = parseInt($('c-sit').value,10);
@@ -71,7 +71,23 @@
         out.innerHTML = '<p class="calc-wait">세 가지 기록을 넣으면 바로 계산돼요.</p>';
         return;
       }
-      var runSec = m*60 + Math.min(59, sc||0);
+      // 입력 중(예: 14를 치려고 1만 친 순간)이거나 현실적으로 불가능한 기록은 판정하지 않는다.
+      // 3km 8분 미만은 세계기록보다 빠르므로 아직 입력 중인 것으로 본다.
+      var bad = [];
+      if(p > 150) bad.push('팔굽혀펴기');
+      if(s > 150) bad.push('윗몸일으키기');
+      if(m < 8 || m > 40 || sc > 59) bad.push('3km');
+      if(m < 8 && bad.length===1){
+        out.innerHTML = '<p class="calc-wait">3km 기록을 분:초로 넣어주세요. (예: 14:20)</p>';
+        if(cta) cta.classList.remove('ready');
+        return;
+      }
+      if(bad.length){
+        out.innerHTML = '<p class="calc-wait">' + bad.join(', ') + ' 기록을 확인해 주세요.' + (bad.indexOf('3km')>=0 ? ' (3km는 분:초, 예: 14:20)' : '') + '</p>';
+        if(cta) cta.classList.remove('ready');
+        return;
+      }
+      var runSec = m*60 + (sc||0);
       var ev = { push: weeksForReps(p, PUSH), sit: weeksForReps(s, SIT), run: weeksForRun(runSec, RUN) };
       var W = Math.max(ev.push, ev.sit, ev.run);
       var days = weeksToDays(W, dpw);
